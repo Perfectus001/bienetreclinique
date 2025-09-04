@@ -11,8 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
+        //Information sur le patient
         Schema::create('children', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('guardian_id')->constrained('guardians')->onDelete('cascade');
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->date('date_of_birth');
+            $table->enum('sex', ['M', 'F']);
+            $table->string('address', 500);
+            $table->boolean('is_schooled');
+            $table->string('school_level', 100)->nullable();
+            $table->boolean('sleeps_well')->default(true);
+            $table->integer('sleep_hours');
+            $table->enum('activity', ['regular','occasional','none']);
             $table->timestamps();
         });
     }
