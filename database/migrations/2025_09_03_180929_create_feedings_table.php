@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('feedings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('child_id')->constrained('children')->cascadeOnDelete();
-            $table->enum('feeding_type', ['breastfeeding','formula','diversified'])->nullable();
+            $table->enum('feeding_type', ['breastfeeding','formula','diversified']);
             $table->timestamps();
         });
     }

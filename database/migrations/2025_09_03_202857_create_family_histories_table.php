@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('child_id')->constrained('children')->cascadeOnDelete();
             $table->string('disease_name');
-            $table->enum('family_relation', ['father','mother','grandparent','other']);
+            $table->enum('family_relation', ['Père','Mère']);
             $table->timestamps();
         });
     }

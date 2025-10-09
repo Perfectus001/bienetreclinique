@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('child_id')->constrained('children')->cascadeOnDelete();
             $table->text('reason');
+            $table->text('history_of_illness');
             $table->date('hospitalization_date');
             $table->timestamps();
         });

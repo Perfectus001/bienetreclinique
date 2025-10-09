@@ -15,8 +15,6 @@
 
 @section('dashboard-content')
 <div class="row">
-                           
-                       
                         <!-- end page title -->
 
                         <div class="row">

@@ -11,13 +11,13 @@ class Consultation extends Model
     use HasFactory;
     protected $fillable = [
         'child_id',
-        'disease_name',
-        'family_relation',
         'appointment_date',
         'appointment_time',
         'reason',
         'symptoms',
         'symptom_start_date',
+        'Specific_Question',
+        'other_concerns',
         'consultation_type',
         'status',
     ];

@@ -1,6 +1,5 @@
 
 
-<script>
 function validate() {
 var output = true;
 $(".registration-error").html('');
@@ -67,4 +66,3 @@ $(document).ready(function() {
 		}
 	});
 });
-</script>

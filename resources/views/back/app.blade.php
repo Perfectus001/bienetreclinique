@@ -13,10 +13,15 @@
     </head>
 
     <body data-sidebar="dark">
-        <div id="layout-wrapper">
+    <div id="layout-wrapper">
 
         
-        @include('back.partials.header')
+            @include('back.partials.header', [
+                'count_appointment' => $count_appointment ?? 0,
+                'count_valide' => $count_valide ?? 0,
+                'count_valided' => $count_valided ?? 0,
+                'data' => $data ?? collect()
+            ])
 
             <!-- ========== Left Sidebar Start ========== -->
             @include('back.partials.sidebar')
@@ -42,7 +47,6 @@
         <div class="rightbar-overlay"></div>
 
         @include('back.partials.scripts')
-       
     </body>
 
 @if(session()->get('error'))
@@ -52,7 +56,7 @@ iziToast.error({
     position:"topRight",
     message:"{{session()->get('error')}}"
 })
-</script>
+</scrip>
 @endif
 @if(session()->get('success'))
 <script>

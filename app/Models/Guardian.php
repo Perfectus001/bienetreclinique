@@ -10,14 +10,20 @@ class Guardian extends Model
     //
     use HasFactory;
     protected $fillable = [
-        'fullname',
+        'full_name',
         'phone',
         'email',
-        'relationship_to_child',
+        'relation',
+        'user_id'
     ];
 
     public function children()
     {
         return $this->hasMany(Child::class, 'guardian_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

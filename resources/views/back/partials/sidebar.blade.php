@@ -63,7 +63,7 @@
                                 <ul class="sub-menu" aria-expanded="false">
                                 <li><a href="{{route('consultation.index')}}" key="t-blog">Demande</a></li>
                                 <li><a href="{{route('consultation.create')}}" key="t-jobs">Ajouter</a></li>
-                                    
+                                <li><a href="{{route('consultation.create')}}" key="t-view">Liste</a></li>
                                 </ul>
                             </li>
                       

@@ -15,8 +15,9 @@ return new class extends Migration
         Schema::create('vaccinations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('child_id')->constrained('children')->cascadeOnDelete();
-            $table->string('vaccine_name')->nullable();
-            $table->date('vaccination_date')->nullable();
+            $table->string('vaccine_name');
+            $table->date('vaccination_date');
+            $table->string('vaccinationInfo')->nullable();
             $table->timestamps();
         });
     }

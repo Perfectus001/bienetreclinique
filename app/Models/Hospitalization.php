@@ -12,6 +12,7 @@ class Hospitalization extends Model
     protected $fillable = [
         'child_id',
         'reason',
+        'history_of_illness',
         'hospitalization_date',
     ];
 

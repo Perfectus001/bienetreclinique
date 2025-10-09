@@ -45,6 +45,12 @@ class Child extends Model
         return $this->hasMany(Hospitalization::class, 'child_id');
     }
 
+    //Un enfant peut avoir plusieurs allergies
+    public function allergies()
+    {
+        return $this->hasMany(Allergie::class, 'child_id');
+    }
+
     // Un enfant peut avoir plusieurs chirurgies
     public function surgeries()
     {

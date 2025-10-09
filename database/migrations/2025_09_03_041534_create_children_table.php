@@ -23,7 +23,7 @@ return new class extends Migration
             $table->boolean('is_schooled');
             $table->string('school_level', 100)->nullable();
             $table->boolean('sleeps_well')->default(true);
-            $table->integer('sleep_hours');
+            $table->string('sleep_hours')->nullable();
             $table->enum('activity', ['regular','occasional','none']);
             $table->timestamps();
         });

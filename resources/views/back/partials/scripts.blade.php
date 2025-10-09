@@ -48,6 +48,8 @@
         <script src="{{asset('back_auth/assets/libs/chance/chance.min.js')}}"></script>
 
         <script src="{{asset('back_auth/assets/libs/tui-calendar/tui-calendar.min.js')}}"></script>
+        <script src="{{asset('back_auth/assets/js/customForm.js')}}"></script>
+
 
 
 

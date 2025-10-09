@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('phone', 50);
             $table->string('email')->unique();
             $table->string('relation', 100);
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
