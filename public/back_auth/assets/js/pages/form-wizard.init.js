@@ -190,7 +190,7 @@ $(function(){
         
         // Validation pour le niveau de sommeil (si dort bien = oui)
         var sommeilRadio = currentSection.find('input[name="sommeil"]:checked');
-        if (sommeilRadio.length > 0 && sommeilRadio.val() === '1') {
+        if (sommeilRadio.length > 0 && sommeilRadio.val() === '0') {
             var nSommeil = currentSection.find('select[name="nSommeil"]').val();
             if (!nSommeil || nSommeil.trim() === '') {
                 currentSection.find('select[name="nSommeil"]').addClass('is-invalid');

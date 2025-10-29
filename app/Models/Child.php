@@ -14,12 +14,10 @@ class Child extends Model
         'last_name',
         'date_of_birth',
         'sex',
+        'blood_type',
         'guardian_id',
-        'address',
         'is_schooled',
         'school_level',
-        'sleeps_well',
-        'sleep_hours',
         'activity',
     ];
 

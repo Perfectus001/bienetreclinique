@@ -22,6 +22,8 @@ return new class extends Migration
             $table->text('other_concerns')->nullable();
             $table->text('symptoms');
             $table->date('symptom_start_date');
+            $table->boolean('sleeps_well')->default(true);
+            $table->string('sleep_hours')->nullable();
             $table->enum('consultation_type', ['online','in_person'])->default('online');
             $table->enum('status', ['scheduled','done','canceled'])->default('scheduled');
             $table->timestamps();

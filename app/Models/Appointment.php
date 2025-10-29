@@ -10,14 +10,12 @@ class Appointment extends Model
 {
     use HasFactory, HasSlug;
     protected $fillable = [
-        'name',
-        'email',
-        'telephone',
-        'adresse',
+        'child_id',
         'code_appointment',
         'date_appointment',
-        'time_appointment',
+        'appointment_time',
         'description',
+        'status',
         'isActive',
         'slug'
     ];
@@ -29,5 +27,9 @@ class Appointment extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+    public function child()
+    {
+        return $this->belongsTo(Child::class, 'child_id');
     }
 }

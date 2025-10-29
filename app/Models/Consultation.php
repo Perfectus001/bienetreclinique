@@ -16,6 +16,8 @@ class Consultation extends Model
         'reason',
         'symptoms',
         'symptom_start_date',
+        'sleeps_well',
+        'sleep_hours',
         'Specific_Question',
         'other_concerns',
         'consultation_type',

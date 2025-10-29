@@ -21,11 +21,20 @@ class StoreAppointmentRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        /*return [
             'name'=>'required|max:255',
             'email'=>'required|max:255',
             'telephone'=>'required|max:255',
             'adresse'=>'required|max:255',
+            'code_appointment'=>'required|max:255',
+            'date_appointment'=>'required|max:255',
+            'time_appointment'=>'required|max:255',
+            'description'=>'required|max:255',
+            'slug'=>'max:255',
+            'isActive'=>['required'],
+        ];*/
+        return [
+            'child_id'=>'required|max:255',
             'code_appointment'=>'required|max:255',
             'date_appointment'=>'required|max:255',
             'time_appointment'=>'required|max:255',

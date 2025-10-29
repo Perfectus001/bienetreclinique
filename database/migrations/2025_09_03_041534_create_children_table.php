@@ -19,11 +19,9 @@ return new class extends Migration
             $table->string('last_name');
             $table->date('date_of_birth');
             $table->enum('sex', ['M', 'F']);
-            $table->string('address', 500);
+            $table->enum('blood_type', ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'Inconnu'])->nullable();
             $table->boolean('is_schooled');
             $table->string('school_level', 100)->nullable();
-            $table->boolean('sleeps_well')->default(true);
-            $table->string('sleep_hours')->nullable();
             $table->enum('activity', ['regular','occasional','none']);
             $table->timestamps();
         });

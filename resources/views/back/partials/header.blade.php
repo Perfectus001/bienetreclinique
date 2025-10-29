@@ -69,20 +69,12 @@
 
                         <div class="dropdown d-inline-block">
                             <button type="button" class="btn header-item noti-icon waves-effect" id="page-header-notifications-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <i class="bx bx-message-rounded-dots bx-tada"></i>
                                 <span class="badge bg-danger rounded-pill">
-                                @if (\Illuminate\Support\Facades\Auth::user()->role=='admin')
-                                {{ $count_appointment }}
-                                
-                                @else
-                               
-                                {{ $count_valide }}
-                                
-                                @endif
-                                
-                               
-                            </span>
+                                    {{ $count_notifications }}
+
+                                </span>
                             </button>
                             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
                                 aria-labelledby="page-header-notifications-dropdown">
@@ -92,77 +84,50 @@
                                             <h6 class="m-0" key="t-notifications"> Notifications </h6>
                                         </div>
                                         <div class="col-auto">
-                                            <a href="{{ route('all_views') }}" class="small" key="t-view-all"> View All</a>
+                                            <a href="{{ route('notifications.index') }}" class="small" key="t-view-all"> View All</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div data-simplebar style="max-height: 230px;">
-                                    @foreach ($data as $dat)
-                                    @if ($dat->isActive=='0')
-                                    <a href="javascript: void(0);" class="text-reset notification-item">
-                                        <div class="d-flex">
-                                            <img src="{{asset('back_auth/assets/images/users/user-dummy-img.jpg')}}"
-                                                class="me-3 rounded-circle avatar-xs" alt="user-pic">
-                                            <div class="flex-grow-1">
-                                                <h6 class="mb-1">{{$dat->name}}</h6>
-                                                <div class="font-size-12 text-muted">
-                                                    <p class="mb-1" key="t-simplified">Bonjour,<br/>
-                                            Votre demenade de rendez-vous à la Clinique Bien-Être a bien été enregistrée.
-                                            Elle est actuellement en attente de validation par notre équipe.
-                                            Vous recevrez un message de confirmation dès que votre demande sera validée.
-
-                                            Merci pour votre patience et votre confiance.
-
-                                            L’équipe de la Clinique Bien-Être
-</p>
-                                                    <p class="mb-0"><i class="mdi mdi-clock-outline"></i> <span key="t-hours-ago">1 hours ago</span></p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    @endif
-                                    @if($dat->isActive=='1')
-                                        <a href="javascript: void(0);" class="text-reset notification-item">
-                                        <div class="d-flex">
-                                            <img src="{{asset('back_auth/assets/images/users/user-dummy-img.jpg')}}"
-                                                class="me-3 rounded-circle avatar-xs" alt="user-pic">
-                                            <div class="flex-grow-1">
-                                                <h6 class="mb-1">{{$dat->name}}</h6>
-                                                <div class="font-size-12 text-muted">
-                                                    <p class="mb-1" key="t-simplified">Bonjour,<br/>
-                    Nous vous confirmons votre rendez-vous pédiatrique prévu le {{ $dat->date_appointment." à ".$dat->time_appointment  }} à la Clinique Bien-Être.
-                    Merci d’avoir pris rendez-vous avec nous.
-                    Bien cordialement,
-                    L’équipe de la Clinique Bien-Être.<br/>
-                    
-</p>
-                                                    <p class="mb-0"><i class="mdi mdi-clock-outline"></i> <span key="t-hours-ago">1 hours ago</span></p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    
-                                     @endif
-                                  
-                                @endforeach
-
-                                </div>
+                                
                                 <div class="p-2 border-top d-grid">
-                                    <a class="btn btn-sm btn-link font-size-14 text-center" href="{{ route('all_views') }}">
+                                    <a class="btn btn-sm btn-link font-size-14 text-center" href="{{ route('notifications.index') }}">
                                         <i class="mdi mdi-arrow-right-circle me-1"></i> <span key="t-view-more">View More..</span> 
                                     </a>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="dropdown d-inline-block">
-                            <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
-                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                               <!-- <img class="rounded-circle header-profile-user" src="{{asset('back_auth/assets/profile/'.\Illuminate\Support\Facades\Auth::user()->image)}}"
-                                    alt="Header Avatar">-->
-                                <span class="d-none d-xl-inline-block ms-1" key="t-henry">{{ \Illuminate\Support\Facades\Auth::user()->name}}</span>
-                                <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
-                            </button>
+                            <div class="dropdown d-inline-block">
+                                @php
+                                    // Déterminer l'utilisateur connecté
+                                    $user = Auth::guard('web')->check() 
+                                        ? Auth::user() 
+                                        : (Auth::guard('guardian')->check() 
+                                            ? Auth::guard('guardian')->user() 
+                                            : null);
+                                    
+                                    // Image de profil
+                                    $userImage = $user && $user->image 
+                                        ? asset('back_auth/assets/profile/' . $user->image) 
+                                        : asset('back_auth/assets/profile/default-avatar.png');
+                                    
+                                    // Nom à afficher
+                                    $userName = $user 
+                                        ? ($user->name ?? $user->full_name ?? 'Utilisateur') 
+                                        : 'Invité';
+                                @endphp
+
+                                <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                                    data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    
+                                    <img class="rounded-circle header-profile-user" 
+                                        src="{{ $userImage }}"
+                                        alt="Header Avatar"
+                                        onerror="this.src='{{ asset('back_auth/assets/profile/default-avatar.png') }}'">
+                                    
+                                    <span class="d-none d-xl-inline-block ms-1" key="t-henry">{{ $userName }}</span>
+                                    <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
+                                </button>
                             <div class="dropdown-menu dropdown-menu-end">
                                 <!-- item-->
                                 <a class="dropdown-item" href="{{route('profile.edit')}}"><i class="bx bx-user font-size-16 align-middle me-1"></i> <span key="t-profile">Profile</span></a>

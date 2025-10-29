@@ -2,28 +2,46 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Guardian extends Model
+class Guardian extends Authenticatable
 {
     //
+    use Notifiable;
     use HasFactory;
     protected $fillable = [
         'full_name',
         'phone',
+        'identification_number',
         'email',
-        'relation',
-        'user_id'
+        'address',
+        'password',
+        'is_active',
     ];
 
+    // Relations existantes
     public function children()
     {
         return $this->hasMany(Child::class, 'guardian_id');
     }
 
-    public function user()
+        protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'is_active' => 'boolean',
+    ];
+
+    
+
+
+    public function hasAccount()
     {
-        return $this->belongsTo(User::class);
+        return !is_null($this->password);
     }
 }

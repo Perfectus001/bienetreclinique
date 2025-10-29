@@ -24,18 +24,31 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
+        // Authentification gérée par LoginRequest
         $request->authenticate();
 
         $request->session()->regenerate();
 
-          if (Auth::user()->role == 'employé'){
-           return redirect(route('appointment.create'));
-        }
-        else{
-            return redirect()->intended(route('dashboard', absolute: false));
+        // Redirection selon le type d'utilisateur
+        
+        // Si c'est un personnel (guard 'web')
+        if (Auth::guard('web')->check()) {
+            $user = Auth::guard('web')->user();
+            
+            if ($user->role == 'employé') {
+                return redirect()->route('dashboard');
+            }
+            
+            return redirect()->intended(route('dashboard'));
         }
 
-       
+        // Si c'est un tuteur (guard 'guardian')
+        if (Auth::guard('guardian')->check()) {
+            return redirect()->route('utilisateur.appointment.create');
+        }
+
+        // Fallback (ne devrait jamais arriver)
+        return redirect()->route('login');
     }
 
     /**
@@ -43,10 +56,14 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        Auth::guard('web')->logout();
+        // Déconnecter le guard actif
+        if (Auth::guard('web')->check()) {
+            Auth::guard('web')->logout();
+        } elseif (Auth::guard('guardian')->check()) {
+            Auth::guard('guardian')->logout();
+        }
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
         return redirect('/');

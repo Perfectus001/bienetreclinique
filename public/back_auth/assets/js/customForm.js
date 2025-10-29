@@ -25,13 +25,13 @@ $(document).ready(function() {
     $nSommeilDiv.hide();
 
     // Vérifier si un radio est déjà coché (utile après un old() ou reload)
-    if ($("input[name='sommeil']:checked").val() === '1') {
+    if ($("input[name='sommeil']:checked").val() === '0') {
         $nSommeilDiv.show();
     }
 
     // Écouter le changement des radios
     $("input[name='sommeil']").on('change', function() {
-        if ($(this).val() === '1') {
+        if ($(this).val() === '0') {
             $nSommeilDiv.show();
         } else {
             $nSommeilDiv.hide();
@@ -185,6 +185,8 @@ $(document).ready(function() {
     });
 });
 });
+
+
 
 ////////////////////////////
 // Attendre que le wizard soit complètement initialisé

@@ -17,117 +17,174 @@
 
 @section('dashboard-content')
 
-@if(session('status'))
-    <div class="alert alert-success">{{session('status')}}</div> 
- @endif
-<form action="{{route('profile.update')}}" method="POST" enctype="multipart/form-data">
-    @csrf
-    @method('PATCH')
-                            
-                            <div class="row">
-                                <div class="col-lg-8">
-                                    <div class="card">
-                                        <div class="card-body">  
-                                            <input type="hidden" class="form-control" id="formAction" name="formAction" value="add">
-                                            <input type="hidden" class="form-control" id="project-id-input">
-                                            <div class="mb-3">
-                                                <label for="projectname-input" class="form-label">Nom utilisateur</label>
-                                                
-                                                <input id="projectname-input"  type="text" name="name" class="form-control" value="{{ \Illuminate\Support\Facades\Auth::user()->name}}" required>
-                                               
-                                            </div>
-                                            <div class="mb-3">
-                                                <label for="projectname-input" class="form-label">Email utilisateur</label>
-                                                
-                                                <input id="projectname-input" type="email" name="email" class="form-control" value="{{ \Illuminate\Support\Facades\Auth::user()->email}}" required>
-                                               
-                                            </div>
-                                           
-                                           
-                                            <div class="mb-3">
-                                                <label class="form-label">Photo de profile</label>
-                                               
-                                               <div class="text-center">
-                                                    <div class="position-relative d-inline-block">
-                                                        <div class="position-absolute bottom-0 end-0">
-                                                            <label for="project-image-input" class="mb-0" data-bs-toggle="tooltip" data-bs-placement="right" title="Select Image">
-                                                                <div class="avatar-xs">
-                                                                    <div class="avatar-title bg-light border rounded-circle text-muted cursor-pointer shadow font-size-16">
-                                                                        <i class='bx bxs-image-alt'></i>
-                                                                    </div>
-                                                                </div>
-                                                            </label>
-                                                            <input class="form-control d-none" value="" id="project-image-input" type="file" name="image" accept="image/png, image/gif, image/jpeg">
-                                                        </div>
-                                                        <div class="avatar-lg">
-                                                            <div class="avatar-title bg-light rounded-circle">
-                                                                <img src="" id="projectlogo-img" class="avatar-md h-auto rounded-circle" />
-                                                            </div>
-                                                        </div>
-                                                    </div>
+@section('dashboard-content')
+    @if(session('status'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('status') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
+    <div class="row">
+        {{-- Formulaire Profil --}}
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Informations du profil</h5>
+                    
+                    <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        @method('PATCH')
+
+                        {{-- Nom --}}
+                        <div class="mb-3">
+                            <label for="name-input" class="form-label">
+                                {{ $guard === 'guardian' ? 'Nom complet' : 'Nom utilisateur' }}
+                            </label>
+                            <input id="name-input" 
+                                   type="text" 
+                                   name="{{ $guard === 'guardian' ? 'full_name' : 'name' }}"
+                                   class="form-control @error($guard === 'guardian' ? 'full_name' : 'name') is-invalid @enderror" 
+                                   value="{{ old($guard === 'guardian' ? 'full_name' : 'name', $guard === 'guardian' ? $user->full_name : $user->name) }}" 
+                                   required>
+                            @error($guard === 'guardian' ? 'full_name' : 'name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Email --}}
+                        <div class="mb-3">
+                            <label for="email-input" class="form-label">Email</label>
+                            <input id="email-input" 
+                                   type="email" 
+                                   name="email" 
+                                   class="form-control @error('email') is-invalid @enderror" 
+                                   value="{{ old('email', $user->email) }}" 
+                                   required>
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Photo de profil --}}
+                        <div class="mb-3">
+                            <label class="form-label">Photo de profil</label>
+                            <div class="text-center">
+                                <div class="position-relative d-inline-block">
+                                    <div class="position-absolute bottom-0 end-0">
+                                        <label for="project-image-input" class="mb-0" data-bs-toggle="tooltip" data-bs-placement="right" title="Sélectionner une image">
+                                            <div class="avatar-xs">
+                                                <div class="avatar-title bg-light border rounded-circle text-muted cursor-pointer shadow font-size-16">
+                                                    <i class='bx bxs-image-alt'></i>
                                                 </div>
                                             </div>
-                                           
-                                            <div class="col-lg-8">
-                                    <div class="text-end mb-4">
-                                        <button type="submit" class="btn btn-primary">Modifier les infos</button>
+                                        </label>
+                                        <input class="form-control d-none" 
+                                               id="project-image-input" 
+                                               type="file" 
+                                               name="image" 
+                                               accept="image/png, image/gif, image/jpeg"
+                                               onchange="previewImage(event)">
                                     </div>
-                                </div>
-                                           
+                                    <div class="avatar-lg">
+                                        <div class="avatar-title bg-light rounded-circle">
+                                            <img src="{{ $user->image 
+                                                    ? asset('back_auth/assets/profile/' . $user->image) 
+                                                    : 'https://ui-avatars.com/api/?name=' . urlencode($guard === 'guardian' ? $user->full_name : $user->name) . '&size=128' }}" 
+                                                 id="projectlogo-img" 
+                                                 class="avatar-md h-auto rounded-circle" 
+                                                 alt="Profile" />
                                         </div>
-                                        <!-- end card body -->
-                                    </div>
-                                    
-</form>
-<form action="{{route('password.update')}}" method="post">
-                              @csrf   
-                              @method('PUT')   
-                                </div>
-                                <!-- end col -->
-                                <div class="col-lg-4">
-                                    <div class="card">
-                                        <div class="card-body">
-                                        <h5 class="card-title mb-3">Mot de passe</h5>
-                                            <div class="mb-3">
-                                                <label class="form-label" for="project-status-input">Ancien Mot de passe</label>
-                                                <input type="password" id="duedate-input" class="form-control" placeholder="Ancien mot de passe"  name="current_password"  />  
-                                                @error('current_password')
-                                                <p class="text-red-500 mt-2">{{$message}}</p>
-                                                @enderror
-                                            </div>
-
-                                           
-                                            <div class="mb-3">
-                                                <label class="form-label" for="project-status-input">Nouveau mot de passe</label>
-                                                <input type="password" id="duedate-input" class="form-control" placeholder="Nouveau mot de passe"  name="password"  />  
-                                                @error('password')
-                                                <p class="text-red-500 mt-2">{{$message}}</p>
-                                                @enderror
-                                            </div>
-
-                                            <div>
-                                                <label class="form-label" for="project-visibility-input">Confirmation de votre mot de passe</label> 
-                                                <input type="password" id="duedate-input" class="form-control" placeholder="Confirmez votre mot de passe" name="password_confirmation" />
-                                                @error('password_confirmation')
-                                                <p class="text-red-500 mt-2">{{$message}}</p>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-8">
-                                    <div class="text-end mb-4">
-                                        <button type="submit" class="btn btn-secondary">Modifier le mot de passe</button>
                                     </div>
                                 </div>
                             </div>
-                                    </div>
-                                    <!-- end card -->
+                            @error('image')
+                                <div class="text-danger text-center mt-2">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                                   
-                                    <!-- end card -->
-                                </div>
-                                <!-- end col -->
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bx bx-save me-1"></i> Modifier les informations
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
 
-                               
-                            <!-- end row -->
-                        </form>
+                {{-- Formulaire Mot de passe --}}
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">Modifier le mot de passe</h5>
+                    
+                    <form action="{{ route('password.update') }}" method="POST">
+                        @csrf
+                        @method('PUT')
+
+                        {{-- Ancien mot de passe --}}
+                        <div class="mb-3">
+                            <label class="form-label" for="current-password">Ancien mot de passe</label>
+                            <input type="password" 
+                                   id="current-password" 
+                                   class="form-control @error('current_password') is-invalid @enderror" 
+                                   placeholder="Ancien mot de passe" 
+                                   name="current_password" 
+                                   required />
+                            @error('current_password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Nouveau mot de passe --}}
+                        <div class="mb-3">
+                            <label class="form-label" for="password">Nouveau mot de passe</label>
+                            <input type="password" 
+                                   id="password" 
+                                   class="form-control @error('password') is-invalid @enderror" 
+                                   placeholder="Nouveau mot de passe" 
+                                   name="password" 
+                                   required />
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        {{-- Confirmation --}}
+                        <div class="mb-3">
+                            <label class="form-label" for="password-confirmation">Confirmer le mot de passe</label>
+                            <input type="password" 
+                                   id="password-confirmation" 
+                                   class="form-control @error('password_confirmation') is-invalid @enderror" 
+                                   placeholder="Confirmez votre mot de passe" 
+                                   name="password_confirmation" 
+                                   required />
+                            @error('password_confirmation')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-secondary">
+                                <i class="bx bx-lock me-1"></i> Modifier le mot de passe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Script pour prévisualiser l'image --}}
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('projectlogo-img');
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
 @endsection

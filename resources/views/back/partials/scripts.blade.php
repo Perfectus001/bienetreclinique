@@ -50,6 +50,17 @@
         <script src="{{asset('back_auth/assets/libs/tui-calendar/tui-calendar.min.js')}}"></script>
         <script src="{{asset('back_auth/assets/js/customForm.js')}}"></script>
 
+        <script src="{{ asset('back_auth/assets/libs/select2/js/select2.min.js') }}"></script>
+        <script src="{{ asset('back_auth/assets/libs/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}"></script>
+<script src="{{ asset('back_auth/assets/libs/spectrum-colorpicker2/spectrum.min.js') }}"></script>
+<script src="{{ asset('back_auth/assets/libs/bootstrap-timepicker/js/bootstrap-timepicker.min.js') }}"></script>
+<script src="{{ asset('back_auth/assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js') }}"></script>
+<script src="{{ asset('back_auth/assets/libs/bootstrap-maxlength/bootstrap-maxlength.min.js') }}"></script>
+<script src="{{ asset('back_auth/assets/libs/@chenfengyuan/datepicker/datepicker.min.js') }}"></script>
+<script src="{{ asset('back_auth/assets/js/pages/form-advanced.init.js') }}"></script>
+
+
+
 
 
 

@@ -1,5 +1,8 @@
 <div class="vertical-menu">
-
+@php
+    // Pour déterminer le préfixe de la route en fonction du type d'utilisateur connecté
+    $routePrefix = Auth::guard('web')->check() ? 'personnel' : 'utilisateur';
+@endphp
                 <div data-simplebar class="h-100">
 
                     <!--- Sidemenu -->
@@ -32,14 +35,24 @@
                                 </ul>
                             </li>
                         @endcan
+                        <li>
+                                <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                    <i class="bx bxs-group me-2"></i>
+                                    <span key="t-dashboards">ENFANT</span>
+                                </a>
+                                <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="{{route($routePrefix.'.children.create')}}" key="t-blog">Ajouter</a></li>
+                                <li><a href="{{route($routePrefix.'.children.index')}}" key="t-view">Liste</a></li>
+                                </ul>
+                            </li>
                             <li>
                                 <a href="javascript: void(0);" class="has-arrow waves-effect">
                                     <i class="bx bxs-user-detail"></i>
                                     <span key="t-dashboards">RENDEZ-VOUS</span>
                                 </a>
                                 <ul class="sub-menu" aria-expanded="false">
-                                    <li><a href="{{route('appointment.index')}}" key="t-tui-calendar">Rendez-vous</a></li>
-                                    <li><a href="{{route('appointment.create')}}" key="t-full-calendar">Prendre </a></li>
+                                    <li><a href="{{route($routePrefix.'.appointment.index')}}" key="t-tui-calendar">Rendez-vous</a></li>
+                                    <li><a href="{{route($routePrefix.'.appointment.create')}}" key="t-full-calendar">Prendre </a></li>
                                    
                                 </ul>
                             </li>
@@ -50,7 +63,7 @@
                                 </a>
                                 <ul class="sub-menu" aria-expanded="false">
                                     
-                                    <li><a href="{{ route('all_views') }}" key="t-full-calendar">Mes messages </a></li>
+                                    <li><a href="{{ route('notifications.index') }}" key="t-full-calendar">Mes messages </a></li>
                                    
                                 </ul>
                             </li>
@@ -61,26 +74,34 @@
                                     <span key="t-dashboards">PRE-CONSULTATION</span>
                                 </a>
                                 <ul class="sub-menu" aria-expanded="false">
-                                <li><a href="{{route('consultation.index')}}" key="t-blog">Demande</a></li>
-                                <li><a href="{{route('consultation.create')}}" key="t-jobs">Ajouter</a></li>
-                                <li><a href="{{route('consultation.create')}}" key="t-view">Liste</a></li>
+                                <li><a href="{{route($routePrefix.'.consultation.create')}}" key="t-jobs">Ajouter</a></li>
+                                <li><a href="{{route($routePrefix.'.consultation.index')}}" key="t-view">Liste</a></li>
                                 </ul>
                             </li>
-                      
-                     @can('admin-access')
+
+                    @can('admin-access')
                         <li>
-                                <a href="javascript: void(0);" class="has-arrow waves-effect">
-                                    <i class="bx bxs-user-plus"></i>
-                                    <span key="t-invoices">UTILISATEURS</span>
-                                </a>
-                                <ul class="sub-menu" aria-expanded="false">
-                                <li><a href="{{ route('user.index') }}" key="t-blog">Utilisateur</a></li>
-                                    <li><a href="{{ route('user.create') }}" key="t-jobs">Ajouter</a></li>
-                                    
-                                </ul>
-                            </li>
-                            
-                           @endcan
+                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                <i class="bx bxs-user"></i>
+                                <span key="t-dashboards">TUTEUR</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="{{route($routePrefix.'.guardian.create')}}" key="t-jobs">Ajouter</a></li>
+                            <li><a href="{{route($routePrefix.'.guardian.index')}}" key="t-view">Liste</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                <i class="bx bxs-user-plus"></i>
+                                <span key="t-invoices">UTILISATEURS</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                            <li><a href="{{ route('user.index') }}" key="t-blog">Utilisateur</a></li>
+                                <li><a href="{{ route('user.create') }}" key="t-jobs">Ajouter</a></li>
+                                
+                            </ul>
+                        </li>
+                    @endcan
                     
 
 

@@ -16,20 +16,22 @@ class AppointmentController extends Controller
      */
     public function index()
     {
-        $count_appointment = Appointment::where('email', Auth::User()->email)->get();
+        $user = Auth::guard('web')->check() ? Auth::user() : Auth::guard('guardian')->user();
+        $count_appointment = Appointment::where('email', $user->email)->get();
          $data = Appointment::where('isActive','0')
-        ->where('email', Auth::User()->email)->get();
+        ->where('email', $user->email)->get();
          $count_valide = Appointment::where('isActive','1')
-        ->where('email', Auth::User()->email)->get();
+        ->where('email', $user->email)->get();
 
        // $count_valide = Appointment::where('isActive', '1')->count();
         $count_valided = Appointment::where('isActive', '0')->count();
         
-        if (Auth::user()->role == 'admin'){
+        if (Auth::guard('web')->check() ? Auth::user()->role=='admin' : false){
             $appoint=Appointment::all();
         }
         else{
-             $appoint=Appointment::where('email', Auth::User()->email)->get();
+            $user = Auth::guard('web')->check() ? Auth::user() : Auth::guard('guardian')->user();
+            $appoint=Appointment::where('email', $user->email)->get();
         }
         return view('back.appointment.index',[
             'count_appointment'=>$count_appointment,
@@ -45,7 +47,7 @@ class AppointmentController extends Controller
      */
     public function create()
     {
-         $count_appointment = Appointment::count();
+        /*$count_appointment = Appointment::count();
         $data = Appointment::where('email', Auth::User()->email)->get();
         $count_valide = Appointment::where('isActive', '1')->count();
         $count_valided = Appointment::where('isActive', '0')->count();
@@ -54,7 +56,42 @@ class AppointmentController extends Controller
             'count_valide'=>$count_valide,
             'count_valided'=>$count_valided,
             'data'=>$data,
+        ]);*/
+
+        if (Auth::guard('guardian')->check()) {
+            // C'est un TUTEUR
+            $user = Auth::guard('guardian')->user();
+            $isGuardian = true;
+        } else {
+            // C'est un PERSONNEL
+            $user = Auth::user(); // ou Auth::guard('web')->user()
+            $isGuardian = false;
+        }
+
+        // Statistiques selon le type
+        if ($isGuardian) {
+            // Tuteur : seulement SES rendez-vous
+            $count_appointment = Appointment::where('email', $user->email)->count();
+            $data = Appointment::where('email', $user->email)->get();
+            $count_valide = Appointment::where('email', $user->email)->where('isActive', '1')->count();
+            $count_valided = Appointment::where('email', $user->email)->where('isActive', '0')->count();
+        } else {
+            // Personnel : TOUS les rendez-vous
+            $count_appointment = Appointment::count();
+            $data = Appointment::all();
+            $count_valide = Appointment::where('isActive', '1')->count();
+            $count_valided = Appointment::where('isActive', '0')->count();
+        }
+
+        return view('back.appointment.create', [
+            'count_appointment' => $count_appointment,
+            'count_valide' => $count_valide,
+            'count_valided' => $count_valided,
+            'data' => $data,
+            'user' => $user,
+            'isGuardian' => $isGuardian, // ← Passer cette variable à la vue
         ]);
+    
     }
 
     /**
@@ -91,9 +128,10 @@ class AppointmentController extends Controller
      */
     public function edit(Appointment $appointment)
     {
+        $user = Auth::guard('web')->check() ? Auth::user() : Auth::guard('guardian')->user();
         $count_appointment = Appointment::count();
         $data = Appointment::where('isActive','0')
-        ->where('email', Auth::User()->email)->get();
+        ->where('email', $user->email)->get();
         $count_valide = Appointment::where('isActive', '1')->count();
         $count_valided = Appointment::where('isActive', '0')->count();
         return view('back.appointment.modify',[
@@ -126,9 +164,10 @@ class AppointmentController extends Controller
     }
 
 public function all_views(){
-        $count_appointment = Appointment::where('email', Auth::User()->email)->get();
+        $user = Auth::guard('web')->check() ? Auth::user() : Auth::guard('guardian')->user();
+        $count_appointment = Appointment::where('email', $user->email)->get();
          $data = Appointment::where('isActive','1')
-        ->where('email', Auth::User()->email)->get();
+        ->where('email', $user->email)->get();
         $count_valide = Appointment::where('isActive','1')->count();
         $count_valided = Appointment::where('isActive','0')->count();
 
@@ -143,9 +182,9 @@ public function all_views(){
     ]);
 }
 public function printerFile(){
-    
+        $user = Auth::guard('web')->check() ? Auth::user() : Auth::guard('guardian')->user();
         $data = Appointment::where('isActive','1')
-        ->where('email', Auth::User()->email)->first();
+        ->where('email', $user->email)->first();
         $data = [
             'id' => $data->id,
             'name' => $data->name,

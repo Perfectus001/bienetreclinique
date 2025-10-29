@@ -92,7 +92,7 @@
                                                             <div class="mb-3">
                                                                 <label class="form-label">Nom complet *:</label>
                                                                 <input class="form-control" placeholder="Votre nom: "
-                                                                    type="text" name="name" value="{{ \Illuminate\Support\Facades\Auth::user()->name}}" id="event-title" required value="" />
+                                                                    type="text" name="name" value="{{ Auth::guard('web')->check() ? Auth::user()->name : Auth::guard('guardian')->user()->full_name }}"  id="event-title" required value="" />
                                                                 
                                                             </div>
                                                         </div>
@@ -100,7 +100,7 @@
                                                             <div class="mb-3">
                                                                 <label class="form-label">Email *:</label>
                                                                 <input class="form-control" placeholder="Votre email"
-                                                                    type="email" name="email" id="event-title" value="{{ \Illuminate\Support\Facades\Auth::user()->email}}" required value="" />
+                                                                    type="email" name="email" id="event-title" value="{{ Auth::guard('web')->check() ? Auth::user()->email : Auth::guard('guardian')->user()->email }}" required value="" />
                                                             </div>
                                                         </div>
                                                          <div class="col-12">

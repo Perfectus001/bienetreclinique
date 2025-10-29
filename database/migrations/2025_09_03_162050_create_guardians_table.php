@@ -15,19 +15,40 @@ return new class extends Migration
         Schema::create('guardians', function (Blueprint $table) {
             $table->id();
             $table->string('full_name');
+            $table->string('identification_number')->unique();
             $table->string('phone', 50);
             $table->string('email')->unique();
-            $table->string('relation', 100);
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->string('address')->nullable();
+            $table->string('password')->nullable();
+            $table->boolean('is_active')->default(false);
+            $table->string('image', 2048)->nullable();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->rememberToken();
             $table->timestamps();
         });
+
+        // Table pour reset password des guardians
+        Schema::create('guardian_password_resets', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
+
     }
 
+    
     /**
      * Reverse the migrations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('guardians');
+        Schema::table('guardians', function (Blueprint $table) {
+            $table->dropColumn([
+                'password',
+                'is_active',
+                'email_verified_at',
+                'remember_token'
+            ]);
+        });
     }
 };

@@ -15,7 +15,9 @@
 <link href="{{asset('back_auth/assets/libs/select2/css/select2.min.css')}}" rel="stylesheet" type="text/css" />
 
 <!-- bootstrap-datepicker css -->
-<link href="{{asset('back_auth/assets/libs/bootstrap-datepicker/css/bootstrap-datepicker.min.css')}}" rel="stylesheet">
+<link href="{{asset('back_auth/assets/libs/bootstrap-timepicker/css/bootstrap-timepicker.min.css')}}" rel="stylesheet" type="text/css"/>
+<link href="{{asset('back_auth/assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css')}}" rel="stylesheet" type="text/css"/>
+<link href="{{asset('back_auth/assets/libs/bootstrap-datepicker/css/bootstrap-datepicker.min.css')}}" rel="stylesheet" type="text/css" />
 
 <link href="{{asset('back_auth/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet" type="text/css" />
 <link href="{{asset('back_auth/assets/libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css')}}" rel="stylesheet" type="text/css" />
